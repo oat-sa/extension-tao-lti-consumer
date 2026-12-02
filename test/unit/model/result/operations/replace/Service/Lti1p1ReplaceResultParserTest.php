@@ -31,6 +31,7 @@ use oat\taoLti\models\classes\Lis\LtiProviderUser;
 use oat\taoLti\models\classes\LtiProvider\LtiProvider;
 use oat\taoLtiConsumer\model\result\messages\LisOutcomeRequest;
 use oat\taoLtiConsumer\model\result\messages\LisOutcomeRequestParser;
+use GuzzleHttp\Psr7\Utils;
 use oat\taoLtiConsumer\model\result\operations\replace\Service\Lti1p1ReplaceResultParser;
 use Psr\Http\Message\ServerRequestInterface;
 use tao_models_classes_UserException;
@@ -74,7 +75,7 @@ class Lti1p1ReplaceResultParserTest extends TestCase
         $this->requestMock
             ->expects($this->once())
             ->method('getBody')
-            ->willReturn('xml string');
+            ->willReturn(Utils::streamFor('xml string'));
 
         $ltiProviderUserMock
             ->expects($this->once())

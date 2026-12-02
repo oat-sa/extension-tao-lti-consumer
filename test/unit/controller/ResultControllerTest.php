@@ -21,6 +21,7 @@
 namespace oat\taoLtiConsumer\test\unit\controller;
 
 use common_exception_MethodNotAllowed;
+use GuzzleHttp\Psr7\Utils;
 use oat\generis\test\MockObject;
 use oat\generis\test\TestCase;
 use oat\taoLtiConsumer\controller\ResultController;
@@ -103,7 +104,7 @@ class ResultControllerTest extends TestCase
 
         $this->requestMock
             ->method('getBody')
-            ->willReturn('request_body');
+            ->willReturn(Utils::streamFor('request_body'));
 
         $this->ltiReplaceResultParserProxyMock
             ->expects($this->once())
@@ -155,7 +156,7 @@ class ResultControllerTest extends TestCase
 
         $this->requestMock
             ->method('getBody')
-            ->willReturn('request_body');
+            ->willReturn(Utils::streamFor('request_body'));
 
         $this->ltiReplaceResultParserProxyMock
             ->expects($this->once())
