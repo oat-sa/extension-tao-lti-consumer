@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -58,7 +59,7 @@ class DeliveryMgmtTest extends TestCase
             ->disableOriginalConstructor()
             ->setMethods(['getQueryParams'])
             ->getMockForAbstractClass();
-        $request->method('getQueryParams')->willReturn($queryString);
+        $request->method('getQueryParams')->willReturn(['q' => $queryString]);
 
         $subject = new DeliveryMgmt();
         $subject->setServiceLocator($serviceLocator);
