@@ -58,7 +58,7 @@ class DeliveryMgmtTest extends TestCase
             ->disableOriginalConstructor()
             ->setMethods(['getQueryParams'])
             ->getMockForAbstractClass();
-        $request->method('getQueryParams')->willReturn($queryString);
+        $request->method('getQueryParams')->willReturn(['q' => $queryString]);
 
         $subject = new DeliveryMgmt();
         $subject->setServiceLocator($serviceLocator);
